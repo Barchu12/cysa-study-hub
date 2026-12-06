@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CySA+ Study Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Orbitron:wght@600;800&display=swap">
+<style>
+:root{--bg:#04070c;--surface:#0a1521;--ink:#d9f3ff;--muted:#7fa0b3;--line:#173a50;--accent:#22d3ee;--accent-ink:#021014;--hot:#f59e0b;--good:#34d399;--goodbg:#06281d;--bad:#fb7185;--badbg:#2e0d17;--mark:#2a2108;--glow:0 0 14px rgba(34,211,238,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eaf4f8;--surface:#fff;--ink:#0b2230;--muted:#4a6676;--line:#b9d3df;--accent:#0e7490;--accent-ink:#fff;--hot:#b45309;--good:#166534;--goodbg:#dcfce7;--bad:#9f1239;--badbg:#ffe4e6;--mark:#fef3c7;--glow:none;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eaf4f8;--surface:#fff;--ink:#0b2230;--muted:#4a6676;--line:#b9d3df;--accent:#0e7490;--accent-ink:#fff;--hot:#b45309;--good:#166534;--goodbg:#dcfce7;--bad:#9f1239;--badbg:#ffe4e6;--mark:#fef3c7;--glow:none;color-scheme:light}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px,var(--bg);background-blend-mode:soft-light}
+h1,h2,.hd{font-family:Orbitron,"Atkinson Hyperlegible",sans-serif}
+header{padding:26px 20px 10px;max-width:800px;margin:0 auto}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--accent);text-shadow:var(--glow);letter-spacing:.04em}
+header p{margin:6px 0 8px;color:var(--muted)}
+.chip{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:2px 10px;border-radius:4px;font-size:.85rem}
+.chip:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:8px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.chip:before{animation:none}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--accent)}
+nav div{max-width:800px;margin:0 auto;display:flex;gap:4px;padding:8px 12px;overflow-x:auto}
+nav button{flex:0 0 auto;font:inherit;font-weight:700;padding:9px 14px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}
+nav button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);box-shadow:var(--glow)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{max-width:800px;margin:0 auto;padding:18px 20px 60px}
+section[hidden]{display:none}
+details,.card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;margin:0 0 12px}
+.card{padding:18px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:1.05rem}
+summary small{font-weight:400;color:var(--hot);margin-left:8px}
+.body{padding:0 16px 14px}
+.body h3{font-size:1rem;margin:14px 0 4px;color:var(--accent)}
+.body ul{margin:4px 0 8px;padding-left:20px}.body li{margin:3px 0}
+.tip{background:var(--mark);border-left:3px solid var(--hot);padding:10px 14px;border-radius:6px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+th{color:var(--accent)}td:first-child{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+input[type=search]{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}.opt:disabled{cursor:default}
+.opt.right{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.btn{font:inherit;font-weight:700;padding:11px 18px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--accent-ink);cursor:pointer;margin:8px 8px 0 0}
+.btn.alt{background:transparent;color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.why{margin-top:10px;padding:10px 14px;background:var(--bg);border-radius:6px}
+.bar{height:8px;background:var(--line);border-radius:2px;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--accent)}.bar i.weak{background:var(--hot)}
+@media (max-width:520px){td:first-child{white-space:normal}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<header><h1>CySA+ // STUDY HUB</h1><p>Learn the CS0-003 objectives, find your weak spots, then prove it.</p><span class="chip">Exam: up to 85 questions · 165 min · pass 750 of 900</span></header>
+<nav><div role="tablist"><button role="tab" aria-selected="true" data-t="guide">Guide</button><button role="tab" aria-selected="false" data-t="acr">Acronyms</button><button role="tab" aria-selected="false" data-t="prac">Practice</button><button role="tab" aria-selected="false" data-t="aq">Acronym Quiz</button><button role="tab" aria-selected="false" data-t="weak">Weak Areas</button><button role="tab" aria-selected="false" data-t="final">Final Exam</button></div></nav>
+<main>
+
+<section id="guide">
+<div class="tip"><b>Exam tip:</b> Questions are scenario-based. For each topic, know what it is, what it looks like when something goes wrong, and what you would do next. Domains 1 and 2 are 63% of the exam.</div>
+
+<details open><summary>Foundations<small>start here</small></summary><div class="body">
+<h3>CIA Triad</h3>
+<ul><li><b>Confidentiality:</b> only authorized people see data (encryption, access control).</li>
+<li><b>Integrity:</b> data isn’t changed without permission (hashing).</li>
+<li><b>Availability:</b> systems work when needed (backups, clustering).</li></ul>
+<h3>Vulnerability, threat, risk</h3>
+<ul><li><b>Vulnerability:</b> a weakness. <b>Threat:</b> something that could exploit it.</li>
+<li><b>Risk</b> needs both. If either is zero, risk is zero.</li>
+<li><b>Defense in depth:</b> several overlapping controls.</li></ul>
+</div></details>
+
+<details><summary>Domain 1: Security Operations<small>33%</small></summary><div class="body">
+<h3>Architecture</h3>
+<ul><li><b>Log ingestion:</b> collect logs from many systems in one place.</li>
+<li><b>Firewall:</b> filters traffic by rules; default is deny.</li>
+<li><b>Screened subnet (DMZ):</b> separate zone for public servers.</li>
+<li><b>Segmentation:</b> split the network by trust level. <b>Jump box:</b> single secure path into a sensitive network.</li>
+<li><b>NAC:</b> checks devices before they join (802.1X).</li>
+<li><b>IAM:</b> authentication (who you are) plus authorization (what you may do). Use MFA.</li>
+<li><b>Encryption:</b> protect data at rest, in transit, and in use.</li></ul>
+<h3>Indicators of malicious activity</h3>
+<ul><li><b>Network:</b> bandwidth spikes, rogue devices, beaconing, odd ports.</li>
+<li><b>Host:</b> unauthorized software, odd processes, disabled security tools, data exfiltration.</li>
+<li><b>Application:</b> unexpected outbound traffic, crashes, new accounts.</li>
+<li><b>Social engineering:</b> phishing (email), vishing (phone), smishing (text), pretexting.</li></ul>
+<h3>Tools</h3>
+<ul><li><b>Wireshark:</b> inspect packets. <b>SIEM:</b> correlate logs and alert. <b>VirusTotal:</b> check files, URLs, IPs.</li>
+<li><b>Email analysis:</b> headers, links, attachments. <b>Python/PowerShell:</b> automate analysis.</li></ul>
+<h3>Threat intelligence and hunting</h3>
+<ul><li><b>Actors:</b> nation-state/APT, organized crime, hacktivists, insiders. <b>TTPs:</b> how attackers operate.</li>
+<li><b>Threat hunting:</b> proactively search for attackers using a hypothesis.</li></ul>
+<h3>Process improvement</h3>
+<ul><li>Standardize processes, streamline operations, integrate tools, use a single pane of glass.</li></ul>
+</div></details>
+
+<details><summary>Domain 2: Vulnerability Management<small>30%</small></summary><div class="body">
+<h3>Scan choices</h3>
+<ul><li><b>Internal vs. external:</b> from inside vs. from the internet.</li>
+<li><b>Agent vs. agentless:</b> installed software vs. over the network.</li>
+<li><b>Credentialed vs. non-credentialed:</b> logs in (deeper, more accurate) vs. outsider view.</li>
+<li><b>Passive vs. active:</b> listen vs. probe. <b>Static vs. dynamic:</b> code at rest vs. running.</li>
+<li>Do asset discovery first. Scan critical infrastructure gently.</li></ul>
+<h3>Prioritize</h3>
+<ul><li><b>CVSS:</b> Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9, Critical 9.0–10.</li>
+<li>Also weigh validation (rule out false positives), exploitability, asset value, and zero-days (no patch yet).</li></ul>
+<h3>Mitigations</h3>
+<ul><li><b>XSS:</b> validate input, encode output. <b>Overflows:</b> bounds checking, safe code.</li>
+<li><b>Data poisoning:</b> vet data sources, restrict who can change training data.</li></ul>
+<h3>Response</h3>
+<ul><li>Test patches, deploy in a maintenance window.</li>
+<li><b>Compensating control:</b> alternate protection when you can’t patch (isolate and monitor).</li>
+<li>Also: hardening, exceptions, governance, SLOs, secure SDLC, threat modeling.</li></ul>
+</div></details>
+
+<details><summary>Domain 3: Incident Response<small>20%</small></summary><div class="body">
+<h3>Frameworks</h3>
+<ul><li><b>Cyber Kill Chain:</b> recon, weaponization, delivery, exploitation, installation, C2, actions on objectives.</li>
+<li><b>Diamond Model:</b> adversary, capability, infrastructure, victim.</li>
+<li><b>MITRE ATT&amp;CK:</b> catalog of attacker tactics and techniques. <b>OSSTMM</b> and <b>OWASP</b> guide security testing.</li></ul>
+<h3>Response order</h3>
+<ul><li><b>Detection → Analysis → Containment → Eradication → Recovery.</b> Contain before you eradicate, and preserve evidence.</li></ul>
+<h3>Life cycle</h3>
+<ul><li>IR plan, playbooks (steps for one incident type), tabletop exercises, training.</li>
+<li><b>BC</b> keeps operations running; <b>DR</b> restores IT systems.</li>
+<li>Forensics needs chain of custody. Root cause analysis finds why it happened.</li></ul>
+</div></details>
+
+<details><summary>Domain 4: Reporting and Communication<small>17%</small></summary><div class="body">
+<h3>Vulnerability reporting</h3>
+<ul><li>Compliance reports, action plans, metrics and KPIs.</li>
+<li><b>Inhibitors to remediation:</b> legacy systems, downtime concerns, limited staff, contracts.</li>
+<li>Tailor the message: executives get impact and risk; technical staff get details and steps.</li></ul>
+<h3>Incident reporting</h3>
+<ul><li>Declare the incident, escalate when needed, use planned channels.</li>
+<li>Finish with root cause analysis, lessons learned, and metrics (time to detect, contain, recover).</li></ul>
+</div></details>
+
+<h3 style="margin:22px 0 8px">Common ports</h3>
+<div class="scroll"><table><tr><th>Port</th><th>Service</th><th>Port</th><th>Service</th></tr>
+<tr><td>20/21</td><td>FTP</td><td>110</td><td>POP3</td></tr>
+<tr><td>22</td><td>SSH</td><td>143</td><td>IMAP</td></tr>
+<tr><td>23</td><td>Telnet</td><td>389/636</td><td>LDAP/LDAPS</td></tr>
+<tr><td>25</td><td>SMTP</td><td>443</td><td>HTTPS</td></tr>
+<tr><td>53</td><td>DNS</td><td>1433</td><td>SQL Server</td></tr>
+<tr><td>80</td><td>HTTP</td><td>3389</td><td>RDP</td></tr></table></div>
+</section>
+
+<section id="acr" hidden>
+<input type="search" id="q" placeholder="Search acronyms, names, or meanings" aria-label="Search acronyms">
+<div class="meta" id="count"></div>
+<div class="scroll"><table><thead><tr><th>Acronym</th><th>Stands for</th><th>Meaning</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="prac" hidden></section><section id="aq" hidden></section><section id="weak" hidden></section><section id="final" hidden></section>
+</main>
+
+<script>
+var A="CIA|Confidentiality, Integrity, Availability|Core security goals\nPII|Personally Identifiable Information|Data that identifies a person\nIAM|Identity and Access Management|Who you are and what you may do\nMFA|Multifactor Authentication|Two or more proofs of identity\nSSO|Single Sign-On|One login for many systems\nDAC|Discretionary Access Control|Owner sets permissions\nMAC|Mandatory Access Control|Admins set permissions\nRBAC|Role-Based Access Control|Permissions by job role\nGPO|Group Policy Object|Windows settings pushed to many devices\nGDPR|General Data Protection Regulation|EU privacy law\nGAPP|Generally Accepted Privacy Principles|Ten privacy practices\nNIST|National Institute of Standards and Technology|U.S. standards body\nNAC|Network Access Control|Checks devices before they join\nDMZ|Demilitarized Zone|Screened subnet for public servers\nACL|Access Control List|Allow or deny rules\nNGFW|Next-Generation Firewall|Firewall aware of users and apps\nWAF|Web Application Firewall|Blocks web attacks like XSS\nVPN|Virtual Private Network|Encrypted tunnel\nVLAN|Virtual Local Area Network|Logical network segment\nDNS|Domain Name System|Names to IP addresses\nDHCP|Dynamic Host Configuration Protocol|Hands out IP addresses\nRADIUS|Remote Authentication Dial-In User Service|Authentication server for 802.1X\nLDAP|Lightweight Directory Access Protocol|Directory lookups\nSSH|Secure Shell|Encrypted remote access (22)\nRDP|Remote Desktop Protocol|Remote Windows desktop (3389)\nTLS|Transport Layer Security|Encrypts data in transit\nC2|Command and Control|Server that directs malware\nSIEM|Security Information and Event Management|Correlates logs, raises alerts\nSOC|Security Operations Center|Team that monitors and responds\nSOAR|Security Orchestration, Automation, and Response|Automates security workflows\nIDS|Intrusion Detection System|Detects attacks\nIPS|Intrusion Prevention System|Detects and blocks attacks\nEDR|Endpoint Detection and Response|Monitors and responds on endpoints\nXDR|Extended Detection and Response|EDR plus network and cloud data\nHIPS|Host-Based Intrusion Prevention System|Blocks suspicious activity on a host\nDLP|Data Loss Prevention|Stops data leaving\nUEBA|User and Entity Behavior Analytics|Flags abnormal behavior\nOSINT|Open-Source Intelligence|Intelligence from public sources\nIOC|Indicator of Compromise|Evidence of a possible breach\nTTP|Tactics, Techniques, and Procedures|How attackers operate\nAPT|Advanced Persistent Threat|Skilled, long-term attacker\nISAC|Information Sharing and Analysis Center|Industry threat-sharing group\nDoS|Denial of Service|Overwhelms a service\nDDoS|Distributed Denial of Service|DoS from many sources\nXSS|Cross-Site Scripting|Injecting script into a page\nSQLi|SQL Injection|Injecting database commands\nCSRF|Cross-Site Request Forgery|Tricks a logged-in browser\nRCE|Remote Code Execution|Attacker runs commands remotely\nMITM|Man-in-the-Middle|Attacker sits between two parties\nCVE|Common Vulnerabilities and Exposures|ID for a known vulnerability\nCVSS|Common Vulnerability Scoring System|Severity score 0 to 10\nCWE|Common Weakness Enumeration|List of weakness types\nSCAP|Security Content Automation Protocol|Standards for automated checks\nSLO|Service-Level Objective|Target, such as fix criticals in 7 days\nSLA|Service-Level Agreement|Formal service agreement\nSDLC|Software Development Life Cycle|Stages of building software\nSAST|Static Application Security Testing|Test code without running it\nDAST|Dynamic Application Security Testing|Test code while running\nKPI|Key Performance Indicator|Measurable progress indicator\nCIS|Center for Internet Security|Publishes hardening benchmarks\nATT&CK|Adversarial Tactics, Techniques, and Common Knowledge|MITRE catalog of attacker behavior\nOSSTMM|Open Source Security Testing Methodology Manual|Security testing methodology\nOWASP|Open Worldwide Application Security Project|Web app security community\nIRP|Incident Response Plan|Written plan for incidents\nCSIRT|Computer Security Incident Response Team|Handles incidents\nRCA|Root Cause Analysis|Finds why it happened\nBC|Business Continuity|Operations continue during disruption\nDR|Disaster Recovery|Restore IT after failure\nRTO|Recovery Time Objective|Maximum acceptable downtime\nRPO|Recovery Point Objective|Maximum acceptable data loss (time)\nMTTD|Mean Time to Detect|Speed of detection\nMTTR|Mean Time to Respond/Recover|Speed of response\nCoC|Chain of Custody|Record of who handled evidence\nNmap|Network Mapper|Finds hosts and open ports\nAPI|Application Programming Interface|Software-to-software interface\nJSON|JavaScript Object Notation|Common log and API data format".split("\n").map(function(l){return l.split("|")});
+var tb=document.getElementById("rows"),q=document.getElementById("q"),ct=document.getElementById("count");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function draw(){var t=q.value.toLowerCase(),n=0,h="";A.forEach(function(r){if(!t||r.join(" ").toLowerCase().indexOf(t)>-1){n++;h+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td></tr>"}});
+tb.innerHTML=h||'<tr><td colspan="3">No match. Try a shorter search.</td></tr>';ct.textContent=n+" of "+A.length+" shown"}
+q.addEventListener("input",draw);draw();
+
+var D={1:"Security Operations",2:"Vulnerability Management",3:"Incident Response",4:"Reporting and Communication"},TM;
+var Q=[
+[1,"A workstation sends small outbound connections to the same external IP every 60 seconds, even when idle. What is this most likely?",["A bandwidth spike from an update","Beaconing to a command-and-control server","A rogue device","A phishing email being opened"],1,"Regular check-ins to an outside server are beaconing, a sign malware is talking to its C2 server."],
+[1,"A firewall is fully patched, but an attacker targets a flaw that exists only in older versions. What is the risk?",["High, because the attacker is active","Medium, because they may find another flaw","None for this attack: no matching vulnerability","Unknown without a CVSS score"],2,"Risk needs both a threat and a matching vulnerability. Without the vulnerability, risk from this attack is zero."],
+[2,"Which scan gives the most accurate results, including missing patches and insecure settings?",["Non-credentialed scan","Passive scan","External scan","Credentialed scan"],3,"A credentialed scan logs in, so it sees patches and configuration an outside view cannot."],
+[2,"Two flaws both score CVSS 8.5. One is on a public payroll server with a known exploit; the other is on an isolated test machine. Which first?",["Both at once","The test machine, it’s easier","The payroll server: exploitability and asset value","Neither until a zero-day appears"],2,"CVSS is only one input. Exploitability and asset value also drive priority."],
+[2,"A legacy point-of-sale terminal can’t be patched. What is the best compensating control?",["Accept the risk","Isolate it on its own segment and monitor with an IPS","Disable antivirus","Open access to all staff"],1,"Segmentation plus an IPS gives similar protection by other means."],
+[3,"Ransomware is spreading from a laptop to file servers. What do you do first?",["Reinstall the laptop","Write the lessons learned report","Contain the spread by isolating affected systems","Restore all servers from backup"],2,"Order: detection, analysis, containment, eradication, recovery. Contain first and preserve evidence."],
+[3,"Which framework splits an attack into seven stages, from reconnaissance to actions on objectives?",["Diamond Model","MITRE ATT&CK","OWASP Testing Guide","Cyber Kill Chain"],3,"The Cyber Kill Chain has seven stages. Break any link to stop the attack."],
+[4,"After patching a critical flaw, how should you brief executives versus administrators?",["Same technical report for both","Executives: impact and risk. Admins: details and steps","Executives: technical details. Admins: budget","Only tell the admins"],1,"Match the message to the audience and what they need to decide or do."],
+[1,"Which tool captures and lets you inspect individual network packets?",["Wireshark","VirusTotal","A SIEM","PowerShell"],0,"Wireshark does packet analysis. A SIEM correlates logs; VirusTotal checks file and URL reputation."],
+[1,"An analyst wants one place that correlates logs from firewalls, servers, and endpoints and raises alerts. Which tool?",["SIEM","Wireshark","Debugger","VirusTotal"],0,"A SIEM collects and correlates logs, then alerts."],
+[1,"Staff get a text message claiming to be IT, asking them to click a link and reset a password. What attack is this?",["Smishing","Vishing","Whaling","Port scanning"],0,"Smishing is phishing by text message. Vishing is by phone."],
+[1,"A defender sets up a decoy server that looks vulnerable in order to study attackers. What is it?",["Honeypot","DNS sinkhole","Jump box","Screened subnet"],0,"A honeypot lures attackers so their activity can be monitored."],
+[2,"A scanner reports a critical flaw, but a manual check shows the software version is not affected. What is this?",["False positive","False negative","Zero-day","Compensating control"],0,"A false positive is a reported problem that isn’t real. Validate findings before acting."],
+[2,"Which control best reduces cross-site scripting (XSS)?",["Validate input and encode output","Longer passwords","Disk encryption","Add a jump box"],0,"XSS injects script into pages. Input validation and output encoding stop it."],
+[2,"A vulnerability has no vendor patch and is being exploited. What is it called?",["Zero-day","False positive","Exception","Baseline"],0,"A zero-day has no patch available yet."],
+[3,"Which model relates adversary, capability, infrastructure, and victim?",["Diamond Model","Cyber Kill Chain","OWASP Testing Guide","OSSTMM"],0,"The Diamond Model of Intrusion Analysis links those four parts."],
+[3,"A team talks through a simulated ransomware incident around a table to test the plan. What is this?",["Tabletop exercise","Penetration test","Forensic analysis","Failover test"],0,"A tabletop exercise walks through a scenario discussion-style."],
+[3,"Which measure defines the maximum acceptable downtime after a disaster?",["RTO","RPO","MTTD","SLA"],0,"RTO is Recovery Time Objective. RPO is acceptable data loss."],
+[4,"Which is an example of an inhibitor to remediation?",["A legacy system that can’t be patched without breaking a business process","A completed patch","A passing compliance report","A new playbook"],0,"Inhibitors block fixes: legacy systems, downtime concerns, limited staff, contracts."],
+[4,"What is the main goal of a lessons-learned review after an incident?",["Improve future response and fix what failed","Assign blame","Delete the logs","Close the ticket faster"],0,"Lessons learned feed improvements to plans, tools, and training."],
+[4,"Which metric measures how quickly an incident was found?",["MTTD","RTO","CVSS","RPO"],0,"MTTD, Mean Time to Detect, measures detection speed."]
+];
+function ld(){try{return JSON.parse(localStorage.getItem("cysa-s"))||{}}catch(e){return{}}}
+var S=ld();S.d=S.d||{1:[0,0],2:[0,0],3:[0,0],4:[0,0]};S.mq=S.mq||[];S.ma=S.ma||[];S.best=S.best||0;
+function sv(){try{localStorage.setItem("cysa-s",JSON.stringify(S))}catch(e){}}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function qi(n){var r=Q[n],c=r[2][r[3]],o=sh(r[2]);return{d:r[0],t:r[1],o:o,a:o.indexOf(c),w:r[4],k:"q",n:n}}
+function ai(n){var o=[A[n][1]];sh(A.map(function(_,i){return i}).filter(function(i){return i!=n&&A[i][1]!=A[n][1]})).slice(0,3).forEach(function(i){o.push(A[i][1])});o=sh(o);
+return{d:0,t:'What does "'+A[n][0]+'" stand for?',o:o,a:o.indexOf(A[n][1]),w:A[n][1]+": "+A[n][2]+".",k:"a",n:n}}
+function rec(it,ok){if(it.d)S.d[it.d][1]++,ok&&S.d[it.d][0]++;
+var L=it.k=="q"?S.mq:S.ma,p=L.indexOf(it.n);if(!ok&&p<0)L.push(it.n);if(ok&&p>-1)L.splice(p,1);sv()}
+function run(el,items,o){clearInterval(TM);var i=0,sc=0,an=[],end=o.mins?Date.now()+o.mins*60000:0;
+function tick(){var s=Math.max(0,Math.round((end-Date.now())/1000)),t=document.getElementById("tm");if(t)t.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2)+" left";if(!s)fin()}
+if(end)TM=setInterval(tick,1000);
+function show(){if(i>=items.length)return fin();var d=items[i],h='<div class="card"><div class="bar"><i style="width:'+(i/items.length*100)+'%"></i></div><div class="meta">'+o.title+' · Question '+(i+1)+' of '+items.length+(end?' · <span id="tm"></span>':'')+(d.d?' · '+D[d.d]:'')+'</div><p style="margin-top:0"><b>'+esc(d.t)+'</b></p>';
+d.o.forEach(function(x,k){h+='<button class="opt" data-k="'+k+'">'+esc(x)+'</button>'});el.innerHTML=h+'<div id="fb"></div></div>';if(end)tick();
+el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=+b.dataset.k;
+if(o.exam){an[i]=k;i++;show();return}
+el.querySelectorAll(".opt").forEach(function(x,j){x.disabled=true;if(j==d.a)x.classList.add("right");else if(j==k)x.classList.add("wrong")});
+var ok=k==d.a;if(ok)sc++;rec(d,ok);
+document.getElementById("fb").innerHTML='<div class="why"><b>'+(ok?"Correct.":"Not quite.")+'</b> '+esc(d.w)+'</div><button class="btn" id="nx">'+(i==items.length-1?"See results":"Next question")+'</button>';
+var n=document.getElementById("nx");n.onclick=function(){i++;show()};n.focus()}})}
+function fin(){clearInterval(TM);var h='<div class="card"><h2 style="margin-top:0">'+o.title+' results</h2>';
+if(o.exam){var by={};items.forEach(function(d,j){var ok=an[j]===d.a;if(ok)sc++;rec(d,ok);by[d.d]=by[d.d]||[0,0];by[d.d][1]++;if(ok)by[d.d][0]++});
+var sc2=Math.round(100+sc/items.length*800),ps=sc2>=750;if(sc2>S.best){S.best=sc2;sv()}
+h+='<p class="hd" style="font-size:1.4rem;color:var('+(ps?'--good':'--bad')+')">'+sc2+' / 900 · '+(ps?'PASS':'BELOW PASSING')+'</p><p>'+sc+' of '+items.length+' correct. Passing is 750. Best on this device: '+S.best+'.</p><div class="scroll"><table><tr><th>Domain</th><th>Score</th></tr>';
+for(var d in by)h+='<tr><td>'+D[d]+'</td><td>'+by[d][0]+' / '+by[d][1]+'</td></tr>';h+='</table></div>'}
+else h+='<p>You got '+sc+' of '+items.length+' correct.</p><p>'+(sc/items.length>=.8?"Strong. Keep going.":"Check the Weak Areas tab, then retest.")+'</p>';
+el.innerHTML=h+'<button class="btn" id="bk">Back</button><button class="btn alt" id="wk">View weak areas</button></div>';
+document.getElementById("bk").onclick=o.back;document.getElementById("wk").onclick=function(){location.hash="weak"}}
+show()}
+var E=function(id){return document.getElementById(id)};
+function setPrac(){var h='<div class="card"><h2 style="margin-top:0">Practice</h2><p>Pick a topic. Wrong answers are saved to your Weak Areas.</p><button class="btn" data-m="0">Mixed (10)</button>';
+for(var d in D)h+='<button class="btn alt" data-m="'+d+'">'+D[d]+'</button>';
+E("prac").innerHTML=h+'</div>';E("prac").querySelectorAll("button").forEach(function(b){b.onclick=function(){var m=+b.dataset.m,ix=Q.map(function(_,i){return i}).filter(function(i){return !m||Q[i][0]==m});ix=sh(ix);if(!m)ix=ix.slice(0,10);run(E("prac"),ix.map(qi),{title:m?D[m]:"Mixed",back:setPrac})}})}
+function setAq(){var m=S.ma.length;E("aq").innerHTML='<div class="card"><h2 style="margin-top:0">Acronym Quiz</h2><p>Match each acronym to what it stands for.</p><button class="btn" id="a1">Random (10)</button><button class="btn alt" id="a2"'+(m?'':' disabled')+'>My missed acronyms ('+m+')</button></div>';
+E("a1").onclick=function(){run(E("aq"),sh(A.map(function(_,i){return i})).slice(0,10).map(ai),{title:"Acronyms",back:setAq})};
+E("a2").onclick=function(){run(E("aq"),sh(S.ma).slice(0,10).map(ai),{title:"Missed acronyms",back:setAq})}}
+function setFinal(){var n=Q.length,m=Math.round(n*165/85);E("final").innerHTML='<div class="card"><h2 style="margin-top:0">Final Exam</h2><p>All '+n+' practice questions, shuffled, timed at '+m+' minutes (the real exam gives 165 minutes for up to 85 questions). No feedback until the end. Your result is scaled to 100–900; 750 passes.</p><p class="meta">The real exam also has performance-based questions (hands-on tasks), which this page can’t simulate.</p><button class="btn" id="fx">Start final exam</button></div>';
+E("fx").onclick=function(){run(E("final"),sh(Q.map(function(_,i){return i})).map(qi),{title:"Final Exam",exam:1,mins:m,back:setFinal})}}
+function setWeak(){var h='<div class="card"><h2 style="margin-top:0">Weak Areas</h2>',any=0,weak=[];
+for(var d in D){var c=S.d[d],p=c[1]?Math.round(c[0]/c[1]*100):null,w=p!==null&&p<75;if(w)weak.push(+d);if(c[1])any=1;
+h+='<div>'+D[d]+': <b>'+(p===null?'not tested':p+'% ('+c[0]+'/'+c[1]+')')+'</b>'+(w?' · needs work':'')+'<div class="bar"><i class="'+(w?'weak':'')+'" style="width:'+(p||0)+'%"></i></div></div>'}
+h+='<p>Missed questions: <b>'+S.mq.length+'</b> · Missed acronyms: <b>'+S.ma.length+'</b></p>';
+if(!any)h+='<p>No data yet. Try Practice or the Acronym Quiz first.</p>';
+h+='<button class="btn" id="w1"'+(S.mq.length||weak.length?'':' disabled')+'>Test my weak areas</button><button class="btn alt" id="w2">Reset progress</button></div>';
+E("weak").innerHTML=h;
+E("w1").onclick=function(){var ix=S.mq.slice();Q.forEach(function(r,i){if(weak.indexOf(r[0])>-1&&ix.indexOf(i)<0)ix.push(i)});
+var it=sh(ix).slice(0,12).map(qi).concat(sh(S.ma).slice(0,5).map(ai));run(E("weak"),it,{title:"Weak-area test",back:setWeak})};
+E("w2").onclick=function(){if(E("w2").dataset.s){S={d:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]},mq:[],ma:[],best:0};sv();setWeak()}else{E("w2").dataset.s=1;E("w2").textContent="Tap again to confirm reset"}}}
+var IDS=["guide","acr","prac","aq","weak","final"],tabs=document.querySelectorAll("nav button");
+function go(id){tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.t==id)});IDS.forEach(function(s){E(s).hidden=s!=id});
+clearInterval(TM);if(id=="prac")setPrac();if(id=="aq")setAq();if(id=="weak")setWeak();if(id=="final")setFinal();window.scrollTo(0,0)}
+tabs.forEach(function(b){b.onclick=function(){location.hash=b.dataset.t}});
+function route(){var h=location.hash.slice(1);go(IDS.indexOf(h)>-1?h:"guide")}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
